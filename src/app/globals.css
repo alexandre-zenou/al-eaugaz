@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  À l'eau gaz: design tokens (Tailwind v4, CSS-first)               */
+/*  Identity: petrol-teal "eau" (azure-*) + warm flame-amber "gaz"    */
+/*  (aqua-*) accent on soft ice-teal surfaces — the "20°" thermal-    */
+/*  comfort brand. Token NAMES kept from the base skeleton so every   */
+/*  component re-themes at once; the VALUES are À l'eau gaz's own.     */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Azure (repurposed): petrol-teal primary — the "eau" / confort side */
+  --color-azure-50: #ecf7f7;
+  --color-azure-100: #d3ecec;
+  --color-azure-200: #a9dadb;
+  --color-azure-300: #74c0c3;
+  --color-azure-400: #43a1a6;
+  --color-azure-500: #248489;
+  --color-azure-600: #1a6a70;
+  --color-azure-700: #18565b;
+  --color-azure-800: #17474b;
+  --color-azure-900: #153b3e;
+  --color-azure-950: #0a2426;
+
+  /* Aqua (repurposed): warm flame-amber accent — the "gaz" / warmth spark */
+  --color-aqua-50: #fff4ea;
+  --color-aqua-100: #ffe4cc;
+  --color-aqua-200: #ffc596;
+  --color-aqua-300: #ffa45c;
+  --color-aqua-400: #fb8628;
+  --color-aqua-500: #ec6c10;
+  --color-aqua-600: #cc560b;
+  --color-aqua-700: #a3430f;
+  --color-aqua-800: #6d2d0e;
+
+  /* Ice: soft warm-teal surfaces */
+  --color-ice: #f2f8f7;
+  --color-ice-light: #fafdfc;
+  --color-ice-dark: #e4f0ef;
+
+  /* Ink + muted text + hairlines (teal-leaning neutrals) */
+  --color-ink: #0b2426;
+  --color-muted: #56696a;
+  --color-line: #d9e8e6;
+  --color-line-strong: #c1d8d5;
+
+  /* Type */
+  --font-display: var(--font-sora), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ice);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-aqua-400);
+    color: var(--color-azure-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azure-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Hairline rule that fades at both ends. */
+@utility rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 18%,
+    var(--color-line-strong) 82%,
+    transparent
+  );
+}
+
+/* Reveal-on-scroll initial state (GSAP toggles to visible). */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: transform, opacity;
+}
+
+/* Testimonials marquee. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Shine sweep across primary CTA buttons on hover. */
+@keyframes shine {
+  0% {
+    transform: translateX(-110%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-12deg);
+  }
+}
+
+/* Slow "water ripple" drift on decorative ring motifs. */
+@keyframes ripple-drift {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Gentle vertical bob for floating hero accents. */
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
